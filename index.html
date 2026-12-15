@@ -358,13 +358,13 @@ function drawSnow() {
   }
 }
 
-// «Хватит жрать!» — СВЕРХУ СПРАВА, под HUD
+// «Хватит жрать!» — ПО ЦЕНТРУ СВЕРХУ
 function drawFoodPopup(dt) {
   if (!G.popup) return; G.popup.t += dt; const pr = G.popup;
   if (pr.t > pr.dur) { G.popup = null; return; }
   const k = pr.t / pr.dur, alpha = k > 0.8 ? (1 - k) / 0.2 : 1;
   const size = Math.min(W * 0.22, 100);
-  const x = W - size - 12;
+  const x = (W - size) / 2;
   const y = 52;
   ctx.save(); ctx.globalAlpha = alpha;
   ctx.fillStyle = 'rgba(0,0,0,0.6)';
